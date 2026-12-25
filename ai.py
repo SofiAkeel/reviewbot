@@ -67,7 +67,7 @@ class GeminiClient:
         self.api_key = api_key or os.environ.get("GEMINI_API_KEY", "")
         if not self.api_key:
             raise ValueError("GEMINI_API_KEY environment variable is not set")
-        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.1-flash")
+        self.model = model or os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
         self.client = genai.Client(api_key=self.api_key)
 
     def generate_json(self, prompt: str) -> str:
